@@ -1,0 +1,685 @@
+
+<!DOCTYPE html>
+<html lang="th" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CV / Resume - กันตพิชญ์ เชียงศรี (Kantapit Chiangsri)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =========================================
+       1. ตัวแปรสี (รองรับ Light Mode & Dark Mode)
+       ========================================= */
+    :root {
+      --bg-body: #f1f5f9;
+      --bg-card: #ffffff;
+      --bg-sidebar: #f8fafc;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --accent: #2563eb;
+      --accent-soft: #dbeafe;
+      --border-color: #e2e8f0;
+      --bar-bg: #e2e8f0;
+      --shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+    }
+
+    [data-theme="dark"] {
+      --bg-body: #0b1120;
+      --bg-card: #1e293b;
+      --bg-sidebar: #162032;
+      --text-primary: #f8fafc;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.15);
+      --border-color: #334155;
+      --bar-bg: #334155;
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+    }
+
+    /* =========================================
+       2. ตั้งค่าพื้นฐาน & Layout 2 คอลัมน์
+       ========================================= */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Inter", "Prompt", sans-serif;
+      background-color: var(--bg-body);
+      color: var(--text-primary);
+      line-height: 1.6;
+      padding: 24px 16px 48px;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    .top-toolbar {
+      max-width: 1000px;
+      margin: 0 auto 16px;
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 16px;
+      border-radius: 10px;
+      border: 1px solid var(--border-color);
+      background-color: var(--bg-card);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 500;
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+      transition: all 0.2s ease;
+    }
+
+    .btn:hover {
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    .btn-primary {
+      background-color: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+
+    [data-theme="dark"] .btn-primary {
+      color: #0f172a;
+      font-weight: 600;
+    }
+
+    .cv-container {
+      max-width: 1000px;
+      margin: 0 auto;
+      background-color: var(--bg-card);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border-color);
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      transition: background-color 0.3s ease, border-color 0.3s ease;
+    }
+
+    /* =========================================
+       3. คอลัมน์ซ้าย (Sidebar)
+       ========================================= */
+    .sidebar {
+      background-color: var(--bg-sidebar);
+      padding: 36px 28px;
+      border-right: 1px solid var(--border-color);
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    .profile-box {
+      text-align: center;
+    }
+
+    .avatar-wrapper {
+      width: 136px;
+      height: 136px;
+      margin: 0 auto 16px;
+      border-radius: 50%;
+      padding: 4px;
+      background: linear-gradient(135deg, var(--accent), #6366f1);
+    }
+
+    .avatar-wrapper img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+      background-color: var(--bg-card);
+      display: block;
+    }
+
+    .profile-name {
+      font-size: 1.35rem;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+
+    .profile-name-en {
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      margin-bottom: 8px;
+    }
+
+    .profile-role {
+      display: inline-block;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--accent);
+      background-color: var(--accent-soft);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-top: 2px;
+    }
+
+    .sidebar-section h2 {
+      font-size: 0.95rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .contact-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+    }
+
+    .contact-list li {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      word-break: break-word;
+    }
+
+    .contact-list a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .contact-list a:hover {
+      color: var(--accent);
+      text-decoration: underline;
+    }
+
+    /* =========================================
+       4. ฟีเจอร์เสริม: แถบหลอดพลังทักษะ (Skill Bars)
+       ========================================= */
+    .skills-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .skill-header {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.88rem;
+      font-weight: 500;
+      margin-bottom: 5px;
+    }
+
+    .skill-percent {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .skill-track {
+      width: 100%;
+      height: 8px;
+      background-color: var(--bar-bg);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .skill-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), #6366f1);
+      border-radius: 999px;
+      transition: width 1s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .tag-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tag {
+      font-size: 0.8rem;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      color: var(--text-secondary);
+    }
+
+    /* =========================================
+       5. คอลัมน์ขวา (Main Content)
+       ========================================= */
+    .main-content {
+      padding: 36px 36px;
+      display: flex;
+      flex-direction: column;
+      gap: 30px;
+    }
+
+    .content-section h2 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+      color: var(--text-primary);
+    }
+
+    .content-section h2::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background-color: var(--border-color);
+    }
+
+    .summary-text {
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+    }
+
+    /* Education Timeline */
+    .timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      border-left: 2px solid var(--border-color);
+      padding-left: 18px;
+      margin-left: 6px;
+    }
+
+    .timeline-item {
+      position: relative;
+    }
+
+    .timeline-item::before {
+      content: "";
+      position: absolute;
+      left: -24px;
+      top: 6px;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background-color: var(--accent);
+      box-shadow: 0 0 0 4px var(--accent-soft);
+    }
+
+    .item-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .item-title {
+      font-weight: 600;
+      font-size: 1rem;
+    }
+
+    .item-date {
+      font-size: 0.82rem;
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    .item-subtitle {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .item-desc {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+    }
+
+    /* Projects Grid */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    .project-card {
+      padding: 16px 18px;
+      border-radius: 12px;
+      border: 1px solid var(--border-color);
+      background-color: var(--bg-sidebar);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .project-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    .project-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .project-title {
+      font-weight: 600;
+      font-size: 0.98rem;
+    }
+
+    .project-link {
+      font-size: 0.82rem;
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .project-link:hover {
+      text-decoration: underline;
+    }
+
+    .project-tech {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    .tech-badge {
+      font-size: 0.75rem;
+      padding: 2px 8px;
+      border-radius: 5px;
+      background-color: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    @media (max-width: 768px) {
+      .cv-container {
+        grid-template-columns: 1fr;
+      }
+      .sidebar {
+        border-right: none;
+        border-bottom: 1px solid var(--border-color);
+      }
+      .main-content {
+        padding: 28px 22px;
+      }
+    }
+
+    @media print {
+      body {
+        background: #ffffff !important;
+        padding: 0;
+      }
+      .top-toolbar {
+        display: none !important;
+      }
+      .cv-container {
+        box-shadow: none;
+        border: none;
+        max-width: 100%;
+        grid-template-columns: 280px 1fr;
+      }
+      .project-card:hover {
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="top-toolbar">
+    <button class="btn" id="themeToggle" type="button" aria-label="สลับโหมดสี">
+      <span id="themeIcon">🌙</span>
+      <span id="themeText">Dark Mode</span>
+    </button>
+    <button class="btn btn-primary" id="printBtn" type="button">
+      <span>🖨️</span>
+      <span>Print / Save PDF</span>
+    </button>
+  </div>
+
+  <main class="cv-container">
+
+    <!-- คอลัมน์ซ้าย: รูปโปรไฟล์, ชื่อ, ตำแหน่ง, ติดต่อ, Skills -->
+    <aside class="sidebar">
+      <div class="profile-box">
+        <div class="avatar-wrapper">
+          <img
+            src="Image.jpg"
+            alt="Kantapit Chiangsri"
+          />
+        </div>
+        <h1 class="profile-name">กันตพิชญ์ เชียงศรี</h1>
+        <p class="profile-name-en">Kantapit Chiangsri</p>
+        <span class="profile-role">CS / IT Student & Software Developer</span>
+      </div>
+
+      <!-- ช่องทางติดต่อ -->
+      <section class="sidebar-section">
+        <h2>Contact</h2>
+        <ul class="contact-list">
+          <li><span>📧</span> <a href="mailto:gunthapich@gmail.com">gunthapich@gmail.com</a></li>
+          <li><span>💻</span> <a href="https://github.com/kanna1150" target="_blank">github.com/kanna1150</a></li>
+          <li><span>🎓</span> RMUTT (Pathum Thani, Thailand)</li>
+        </ul>
+      </section>
+
+      <!-- แถบหลอดพลังทักษะ (Skill Bars) -->
+      <section class="sidebar-section">
+        <h2>Technical Skills</h2>
+        <div class="skills-list">
+          <div class="skill-item">
+            <div class="skill-header">
+              <span>HTML / CSS / JavaScript</span>
+              <span class="skill-percent">88%</span>
+            </div>
+            <div class="skill-track">
+              <div class="skill-fill" data-level="88"></div>
+            </div>
+          </div>
+
+          <div class="skill-item">
+            <div class="skill-header">
+              <span>Python & Automation</span>
+              <span class="skill-percent">85%</span>
+            </div>
+            <div class="skill-track">
+              <div class="skill-fill" data-level="85"></div>
+            </div>
+          </div>
+
+          <div class="skill-item">
+            <div class="skill-header">
+              <span>PHP & MySQL Database</span>
+              <span class="skill-percent">84%</span>
+            </div>
+            <div class="skill-track">
+              <div class="skill-fill" data-level="84"></div>
+            </div>
+          </div>
+
+          <div class="skill-item">
+            <div class="skill-header">
+              <span>Java & Object-Oriented Programming</span>
+              <span class="skill-percent">80%</span>
+            </div>
+            <div class="skill-track">
+              <div class="skill-fill" data-level="80"></div>
+            </div>
+          </div>
+
+          <div class="skill-item">
+            <div class="skill-header">
+              <span>Flutter / Mobile Development</span>
+              <span class="skill-percent">76%</span>
+            </div>
+            <div class="skill-track">
+              <div class="skill-fill" data-level="76"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- เครื่องมือและซอฟต์แวร์ -->
+      <section class="sidebar-section">
+        <h2>Tools & Environment</h2>
+        <div class="tag-group">
+          <span class="tag">VS Code</span>
+          <span class="tag">Git / GitHub</span>
+          <span class="tag">Docker</span>
+          <span class="tag">XAMPP</span>
+          <span class="tag">MySQL</span>
+          <span class="tag">Wireshark</span>
+        </div>
+      </section>
+    </aside>
+
+    <!-- คอลัมน์ขวา: About, Education, Projects -->
+    <section class="main-content">
+
+      <div class="content-section">
+        <h2>About Me</h2>
+        <p class="summary-text">
+          นักศึกษาชั้นปีที่ 3 สาขาวิทยาการคอมพิวเตอร์และเทคโนโลยีสารสนเทศ มหาวิทยาลัยเทคโนโลยีราชมงคลธัญบุรี
+          มีความสนใจด้านการพัฒนาเว็บแอปพลิเคชันแบบ Full-Stack ระบบอัตโนมัติ และการออกแบบโครงสร้างฐานข้อมูล
+          ถนัดการเรียนรู้เทคโนโลยีใหม่ผ่านการลงมือสร้างโปรเจกต์และทดลองใช้งานจริง
+        </p>
+      </div>
+
+      <!-- ประวัติการศึกษา (Education) -->
+      <div class="content-section">
+        <h2>Education</h2>
+        <div class="timeline">
+          <div class="timeline-item">
+            <div class="item-header">
+              <span class="item-title">วิทยาศาสตรบัณฑิต (วิทยาการคอมพิวเตอร์ / เทคโนโลยีสารสนเทศ)</span>
+              <span class="item-date">กำลังศึกษา (ชั้นปีที่ 3)</span>
+            </div>
+            <div class="item-subtitle">มหาวิทยาลัยเทคโนโลยีราชมงคลธัญบุรี (RMUTT)</div>
+            <p class="item-desc">
+              วิชาหลักที่ศึกษา: Relational Database Management, Systems Analysis & Design, Object-Oriented Programming, Data Communications & Networking, Cloud Computing
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- ผลงานและโปรเจกต์ (Projects) -->
+      <div class="content-section">
+        <h2>Projects</h2>
+        <div class="projects-grid">
+
+          <article class="project-card">
+            <div class="project-top">
+              <h3 class="project-title">Voice-Activated Soundpad Application</h3>
+              <a class="project-link" href="https://github.com/kanna1150" target="_blank">GitHub ↗</a>
+            </div>
+            <p class="item-desc">
+              แอปพลิเคชันเล่นเอฟเฟกต์เสียงแบบเรียลไทม์ที่สั่งงานด้วยเสียงพูดและคีย์ลัด ออกแบบมาเพื่อลดความหน่วงของเสียงและใช้งานร่วมกับการสตรีมหรือพูดคุยออนไลน์
+            </p>
+            <div class="project-tech">
+              <span class="tech-badge">Python</span>
+              <span class="tech-badge">Voice Recognition</span>
+              <span class="tech-badge">Audio Processing</span>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <div class="project-top">
+              <h3 class="project-title">Mini Food Delivery Web Application</h3>
+              <a class="project-link" href="https://github.com/kanna1150" target="_blank">GitHub ↗</a>
+            </div>
+            <p class="item-desc">
+              ระบบสั่งอาหารออนไลน์แบบ Full-Stack รองรับการสมัครสมาชิก เข้าสู่ระบบ แก้ไขโปรไฟล์ ตะกร้าสินค้าแบบ Session และจัดการคำสั่งซื้อร่วมกับฐานข้อมูล MySQL
+            </p>
+            <div class="project-tech">
+              <span class="tech-badge">PHP</span>
+              <span class="tech-badge">MySQL</span>
+              <span class="tech-badge">HTML / CSS</span>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <div class="project-top">
+              <h3 class="project-title">Subscription Expense Tracker</h3>
+              <a class="project-link" href="https://github.com/kanna1150" target="_blank">GitHub ↗</a>
+            </div>
+            <p class="item-desc">
+              เว็บแอปหน้าเดียวสำหรับบันทึกรายการค่าบริการรายเดือน คำนวณยอดรวมค่าใช้จ่ายรายเดือนและรายปีอัตโนมัติ พร้อมบันทึกข้อมูลไว้ในเบราว์เซอร์
+            </p>
+            <div class="project-tech">
+              <span class="tech-badge">JavaScript</span>
+              <span class="tech-badge">HTML / CSS</span>
+              <span class="tech-badge">LocalStorage</span>
+            </div>
+          </article>
+
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+  <script>
+    // 1. ระบบสลับ Dark Mode / Light Mode
+    const htmlEl = document.documentElement;
+    const themeToggleBtn = document.getElementById("themeToggle");
+    const themeIcon = document.getElementById("themeIcon");
+    const themeText = document.getElementById("themeText");
+
+    function applyTheme(theme) {
+      htmlEl.setAttribute("data-theme", theme);
+      localStorage.setItem("cv-theme", theme);
+      if (theme === "dark") {
+        themeIcon.textContent = "☀️";
+        themeText.textContent = "Light Mode";
+      } else {
+        themeIcon.textContent = "🌙";
+        themeText.textContent = "Dark Mode";
+      }
+    }
+
+    const savedTheme = localStorage.getItem("cv-theme") || "light";
+    applyTheme(savedTheme);
+
+    themeToggleBtn.addEventListener("click", () => {
+      const currentTheme = htmlEl.getAttribute("data-theme");
+      const nextTheme = currentTheme === "dark" ? "light" : "dark";
+      applyTheme(nextTheme);
+    });
+
+    // 2. แอนิเมชันหลอดพลังทักษะ (Skill Bars)
+    window.addEventListener("DOMContentLoaded", () => {
+      const skillBars = document.querySelectorAll(".skill-fill");
+      setTimeout(() => {
+        skillBars.forEach((bar) => {
+          const targetLevel = bar.getAttribute("data-level");
+          bar.style.width = targetLevel + "%";
+        });
+      }, 150);
+    });
+
+    // 3. ปุ่มสั่ง Print / Save PDF
+    const printBtn = document.getElementById("printBtn");
+    printBtn.addEventListener("click", () => {
+      window.print();
+    });
+  </script>
+</body>
+</html>
+
